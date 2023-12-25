@@ -13,6 +13,15 @@
 	* remove-potcdate.sed: New file, from gettext-0.23.1.
 	* Rules-quot: Upgrade to gettext-0.23.1.
 
+2023-12-29  gettextize  <bug-gnu-gettext@gnu.org>
+
+	* Makefile.in.in: Upgrade to gettext-0.21.
+	* Rules-quot: Upgrade to gettext-0.21.
+	* en@boldquot.header: Upgrade to gettext-0.21.
+	* en@quot.header: Upgrade to gettext-0.21.
+	* insert-header.sin: Upgrade to gettext-0.21.
+	* remove-potcdate.sin: Upgrade to gettext-0.21.
+
 2017-03-11  gettextize  <bug-gnu-gettext@gnu.org>
 
 	* Makefile.in.in: Upgrade to gettext-0.19.8.1.
