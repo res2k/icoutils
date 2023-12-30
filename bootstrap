@@ -7,3 +7,7 @@ autoheader
 libtoolize --force -c
 automake -a -c
 autoconf
+
+pushd compat-lib
+./bootstrap
+popd

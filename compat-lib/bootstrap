@@ -1,0 +1,9 @@
+#!/bin/bash
+
+set -e
+
+aclocal -I m4
+autoheader
+libtoolize --force -c
+automake -a -c
+autoconf
