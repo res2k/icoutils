@@ -29,7 +29,7 @@
 # Specification in the form of a command-line invocation:
 # gnulib-tool --import \
 #  --lib=libgnu \
-#  --source-base=compat-lib/src \
+#  --source-base=compat-lib/lib \
 #  --m4-base=compat-lib/m4 \
 #  --doc-base=. \
 #  --tests-base=test \
@@ -84,7 +84,7 @@ gl_MODULES([
   xvasprintf
 ])
 gl_AVOID([])
-gl_SOURCE_BASE([compat-lib/src])
+gl_SOURCE_BASE([compat-lib/lib])
 gl_M4_BASE([compat-lib/m4])
 gl_PO_BASE([])
 gl_DOC_BASE([.])
