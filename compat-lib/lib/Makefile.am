@@ -44,10 +44,8 @@
 #  lstat \
 #  malloc-gnu \
 #  manywarnings \
-#  memchr \
 #  minmax \
 #  progname \
-#  stdbool \
 #  stdint \
 #  strcase \
 #  strdup-posix \
