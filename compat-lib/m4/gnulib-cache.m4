@@ -49,6 +49,7 @@
 #  malloc-gnu \
 #  manywarnings \
 #  minmax \
+#  noreturn \
 #  progname \
 #  strcase \
 #  strdup-posix \
@@ -73,6 +74,7 @@ gl_MODULES([
   malloc-gnu
   manywarnings
   minmax
+  noreturn
   progname
   strcase
   strdup-posix

@@ -44,6 +44,7 @@
 #  malloc-gnu \
 #  manywarnings \
 #  minmax \
+#  noreturn \
 #  progname \
 #  strcase \
 #  strdup-posix \
@@ -1091,6 +1092,13 @@ endif
 EXTRA_DIST += msvc-nothrow.h
 
 ## end   gnulib module msvc-nothrow
+
+## begin gnulib module noreturn
+
+
+EXTRA_DIST += noreturn.h
+
+## end   gnulib module noreturn
 
 ## begin gnulib module open
 
