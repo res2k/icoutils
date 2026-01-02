@@ -143,6 +143,14 @@ Web site and file area for icoutils is hosted on Savannah:
 
    http://www.nongnu.org/icoutils/
 
+Additionally, the source code can also be obtained from these locations:
+
+   https://cgit.git.savannah.gnu.org/cgit/icoutils.git
+   https://github.com/res2k/icoutils/
+
+The "master" branch, as well as tags, of both repos should usually be in sync with each other;
+should there be a difference, consider the Savannah repo as the "authoritative" one.
+
 Feedback
 ========
 
