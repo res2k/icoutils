@@ -405,14 +405,11 @@ create_icon(InputFiles *files, CreateNameGen outfile_gen, bool icon_mode, int32_
 
                 for (x = 0; x < img[c].width; x += 8) {
                     uint8_t mask = 0;
-                    mask |= (row[4*(x+0)+3] <= alpha_threshold ? 1 << 7 : 0);
-                    mask |= (row[4*(x+1)+3] <= alpha_threshold ? 1 << 6 : 0);
-                    mask |= (row[4*(x+2)+3] <= alpha_threshold ? 1 << 5 : 0);
-                    mask |= (row[4*(x+3)+3] <= alpha_threshold ? 1 << 4 : 0);
-                    mask |= (row[4*(x+4)+3] <= alpha_threshold ? 1 << 3 : 0);
-                    mask |= (row[4*(x+5)+3] <= alpha_threshold ? 1 << 2 : 0);
-                    mask |= (row[4*(x+6)+3] <= alpha_threshold ? 1 << 1 : 0);
-                    mask |= (row[4*(x+7)+3] <= alpha_threshold ? 1 << 0 : 0);
+                    uint32_t i;
+                    for (i = 0; i < 8 && x + i < img[c].width; i++) {
+                        if (row[4*(x+i)+3] <= alpha_threshold)
+                            mask |= 1 << (7 - i);
+                    }
                     fputc(mask, out);
                 }
 
