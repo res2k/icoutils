@@ -51,7 +51,7 @@ typedef struct PACKED {
     uint16_t reserved;
     uint16_t type;
     uint16_t count;
-    Win32CursorIconDirEntry entries[0];
+    Win32CursorIconDirEntry entries[];
 } Win32CursorIconDir;
 
 typedef struct {
@@ -69,7 +69,7 @@ typedef struct {
     uint16_t reserved;
     uint16_t type;
     uint16_t count;
-    Win32CursorIconFileDirEntry entries[0];
+    Win32CursorIconFileDirEntry entries[];
 } Win32CursorIconFileDir;
 
 typedef struct {
