@@ -174,8 +174,6 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
             if (iconsize != entry_size) {
                 warn(_("%s: mismatch of size in icon resource `%s' and group (%zu vs %zu)"), fi->name, name, iconsize, entry_size);
             }
-            if (iconsize > entry_size)
-                iconsize = entry_size;
             if (iconsize <= 0) {
                 warn(_("%s: icon resource `%s' is corrupted, skipping"), fi->name, name);
                 skipped++;
@@ -225,8 +223,11 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
             /* get_resource_entry has printed error */
             return NULL;
         }
-        if (size > icondir->entries[c-skipped].bytes_in_res)
-            size = icondir->entries[c-skipped].bytes_in_res;
+        if (size != icondir->entries[c-skipped].bytes_in_res) {
+            // "mismatch of size in icon resource"
+            skipped++;
+            continue;
+        }
         if (size <= 0) {
             skipped++;
             continue;
