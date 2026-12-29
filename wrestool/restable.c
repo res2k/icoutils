@@ -116,6 +116,8 @@ do_resources_recurs (WinLibrary *fi, WinResource *base, WinResource *type_wr,
     /* since we're moving back one level after this, unset the
      * WinResource holder used on this level */
     memset(WINRESOURCE_BY_LEVEL(wr[0].level), 0, sizeof(WinResource));
+
+    free(wr);
 }
 
 void
