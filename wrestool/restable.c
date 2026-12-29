@@ -201,13 +201,13 @@ decode_pe_resource_id (WinLibrary *fi, WinResource *wr, uint32_t value)
         len = mem[0];
         RETURN_IF_BAD_OFFSET(false, &mem[1], sizeof(uint16_t) * len);
 
-        len = MIN(mem[0], WINRES_ID_MAXLEN);
+        len = MIN(mem[0], sizeof(wr->id) - 1);
         for (c = 0 ; c < len ; c++)
             wr->id[c] = mem[c+1] & 0x00FF;
         wr->id[len] = '\0';
     } else {					/* Unicode string id */
         /* translate id into a string */
-        snprintf(wr->id, WINRES_ID_MAXLEN, "%" PRIu32, value);
+        snprintf(wr->id, sizeof(wr->id), "%" PRIu32, value);
     }
 
     wr->numeric_id = (value & IMAGE_RESOURCE_NAME_IS_STRING ? false:true);
@@ -244,7 +244,7 @@ decode_ne_resource_id (WinLibrary *fi, WinResource *wr, uint16_t value)
 {
     if (value & NE_RESOURCE_NAME_IS_NUMERIC) {		/* numeric id */
         /* translate id into a string */
-        snprintf(wr->id, WINRES_ID_MAXLEN, "%d", value & ~NE_RESOURCE_NAME_IS_NUMERIC);
+        snprintf(wr->id, sizeof(wr->id), "%d", value & ~NE_RESOURCE_NAME_IS_NUMERIC);
     } else {					/* ASCII string id */
         unsigned char len;
         char *mem = (char *) NE_HEADER(fi->memory)

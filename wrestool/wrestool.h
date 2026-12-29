@@ -53,16 +53,16 @@ typedef struct _WinLibrary {
 	int total_size;
 } WinLibrary;
 
+#define WINRES_ID_MAXLEN (256)
+
 typedef struct _WinResource {
-	char id[256];
+	char id[WINRES_ID_MAXLEN + 1];
 	void *this;
 	void *children;
 	int level;
 	bool numeric_id;
 	bool is_directory;
 } WinResource;
-
-#define WINRES_ID_MAXLEN (256)
 
 /*
  * Definitions
