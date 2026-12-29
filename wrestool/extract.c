@@ -169,7 +169,7 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
             if (iconsize == 0) {
                 warn(_("%s: icon resource `%s' is empty, skipping"), fi->name, name);
                 skipped++;
-                continue;
+                goto loop_continue_1;
             }
             if (iconsize != entry_size) {
                 warn(_("%s: mismatch of size in icon resource `%s' and group (%zu vs %zu)"), fi->name, name, iconsize, entry_size);
@@ -177,7 +177,7 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
             if (iconsize <= 0) {
                 warn(_("%s: icon resource `%s' is corrupted, skipping"), fi->name, name);
                 skipped++;
-                continue;
+                goto loop_continue_1;
             }
             size += iconsize;
 
@@ -186,6 +186,8 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
             if (!is_icon)
                 size -= sizeof(uint16_t)*2;
         }
+    loop_continue_1:
+        free(fwr);
     }
     offset = sizeof(Win32CursorIconFileDir) + (icondir->count-skipped) * sizeof(Win32CursorIconFileDirEntry);
     size += offset;
@@ -226,11 +228,11 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
         if (size != icondir->entries[c-skipped].bytes_in_res) {
             // "mismatch of size in icon resource"
             skipped++;
-            continue;
+            goto loop_continue_2;
         }
         if (size <= 0) {
             skipped++;
-            continue;
+            goto loop_continue_2;
         }
 
         /* copy ICONDIRENTRY (not including last dwImageOffset) */
@@ -261,6 +263,9 @@ extract_group_icon_cursor_resource(WinLibrary *fi, WinResource *wr, char *lang,
 
         /* increase the offset pointer */
         offset += size < icondir->entries[c].bytes_in_res ? size : icondir->entries[c].bytes_in_res;
+
+    loop_continue_2:
+        free(fwr);
     }
 
     return (void *) memory;

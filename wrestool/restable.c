@@ -607,7 +607,7 @@ find_with_resource_array(WinLibrary *fi, WinResource *wr, const char *id)
 WinResource *
 find_resource (WinLibrary *fi, const char *type, const char *name, const char *language, int *level)
 {
-    WinResource *wr;
+    WinResource *wr, *wr2;
 
     *level = 0;
     if (type == NULL)
@@ -619,13 +619,17 @@ find_resource (WinLibrary *fi, const char *type, const char *name, const char *l
     *level = 1;
     if (name == NULL)
         return wr;
-    wr = find_with_resource_array(fi, wr, name);
+    wr2 = find_with_resource_array(fi, wr, name);
+    free(wr);
+    wr = wr2;
     if (wr == NULL || !wr->is_directory)
         return wr;
 
     *level = 2;
     if (language == NULL)
         return wr;
-    wr = find_with_resource_array(fi, wr, language);
+    wr2 = find_with_resource_array(fi, wr, language);
+    free(wr);
+    wr = wr2;
     return wr;
 }
