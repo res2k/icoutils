@@ -237,7 +237,7 @@ main (int argc, char **argv)
             { "verbose",	no_argument,		NULL, 'v' },
             { "version",	no_argument,		NULL, OPT_VERSION },
             { "help",		no_argument,		NULL, OPT_HELP },
-            { 0, 0, 0, 0 }
+            { NULL, 0, NULL, 0 }
         };
         c = getopt_long (argc, argv, "t:n:L:o:aRxlv", long_options, &option_index);
         if (c == EOF)

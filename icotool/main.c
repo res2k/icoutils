@@ -86,7 +86,7 @@ static struct option long_opts[] = {
     { "icon",       	 	no_argument,       	NULL, ICON_OPT	},
     { "cursor",     	 	no_argument,       	NULL, CURSOR_OPT },
     { "raw", 			required_argument, 	NULL, 'r' },
-    { 0, 0, 0, 0 }
+    { NULL, 0, NULL, 0 }
 };
 
 static bool
@@ -215,7 +215,7 @@ input_files_init (InputFiles *files)
 static void
 input_files_add (InputFiles *files, char* name, int32_t bit_count, int32_t file_hotspot_x, int32_t file_hotspot_y)
 {
-    files->files = realloc (files->files, (files->count+1)*sizeof (InputFile));
+    files->files = xrealloc (files->files, (files->count+1)*sizeof (InputFile));
     files->files[files->count].name = name;
     files->files[files->count].is_raw = false;
     files->files[files->count].bit_count = bitdepth;
@@ -227,7 +227,7 @@ input_files_add (InputFiles *files, char* name, int32_t bit_count, int32_t file_
 static void
 input_files_add_raw (InputFiles *files, char* name, int32_t file_hotspot_x, int32_t file_hotspot_y)
 {
-    files->files = realloc (files->files, (files->count+1)*sizeof (InputFile));
+    files->files = xrealloc (files->files, (files->count+1)*sizeof (InputFile));
     files->files[files->count].name = name;
     files->files[files->count].is_raw = true;
     files->files[files->count].hotspot_x = file_hotspot_x;
