@@ -47,3 +47,6 @@ Richard W.M. Jones <rjones@redhat.com>
 
 zymayunyan
  - Fix for extraction from icons with multiple PNGs
+
+breakingbad
+ - Pointed out multiple memory safety issues.
