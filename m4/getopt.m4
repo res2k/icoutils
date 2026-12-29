@@ -1,6 +1,6 @@
 # getopt.m4
-# serial 50
-dnl Copyright (C) 2002-2006, 2008-2025 Free Software Foundation, Inc.
+# serial 53
+dnl Copyright (C) 2002-2006, 2008-2026 Free Software Foundation, Inc.
 dnl This file is free software; the Free Software Foundation
 dnl gives unlimited permission to copy and/or distribute it,
 dnl with or without modifications, as long as this notice is preserved.
@@ -72,7 +72,8 @@ AC_DEFUN([gl_GETOPT_CHECK_HEADERS],
     AC_CHECK_HEADERS([getopt.h], [], [gl_replace_getopt=yes])
   fi
 
-  dnl Test whether the function getopt_long is available.
+  dnl Test whether the functions getopt_long and getopt_long_only are both
+  dnl available.
   if test -z "$gl_replace_getopt" && test $gl_getopt_required = GNU; then
     AC_CHECK_FUNCS([getopt_long_only], [], [gl_replace_getopt=yes])
   fi
@@ -88,8 +89,8 @@ AC_DEFUN([gl_GETOPT_CHECK_HEADERS],
         dnl Merging these three different test programs into a single one
         dnl would require a reset mechanism. On BSD systems, it can be done
         dnl through 'optreset'; on some others (glibc), it can be done by
-        dnl setting 'optind' to 0; on others again (HP-UX, IRIX, OSF/1,
-        dnl Solaris 9, musl libc), there is no such mechanism.
+        dnl setting 'optind' to 0; on others again (HP-UX, Solaris 9,
+        dnl musl libc), there is no such mechanism.
         if test $cross_compiling = no; then
           dnl Sanity check. Succeeds everywhere (except on MSVC,
           dnl which lacks <unistd.h> and getopt() entirely).
@@ -238,8 +239,8 @@ dnl is ambiguous with environment values that contain newlines.
              nocrash_init();
 
              /* This code succeeds on glibc 2.8, OpenBSD 4.0, Cygwin, mingw,
-                and fails on Mac OS X 10.5, AIX 5.2, HP-UX 11, IRIX 6.5,
-                OSF/1 5.1, Solaris 10.  */
+                and fails on Mac OS X 10.5, NetBSD 10.0, AIX 5.2, HP-UX 11,
+                Solaris 10.  */
              {
                static char conftest[] = "conftest";
                static char plus[] = "-+";
@@ -250,7 +251,7 @@ dnl is ambiguous with environment values that contain newlines.
              }
              /* This code succeeds on glibc 2.8, mingw,
                 and fails on Mac OS X 10.5, OpenBSD 4.0, AIX 5.2, HP-UX 11,
-                IRIX 6.5, OSF/1 5.1, Solaris 10, Cygwin 1.5.x.  */
+                Solaris 10, Cygwin 1.5.x.  */
              {
                static char program[] = "program";
                static char p[] = "-p";
@@ -268,7 +269,8 @@ dnl is ambiguous with environment values that contain newlines.
                else if (optind != 2)
                  result |= 8;
              }
-             /* This code succeeds on glibc 2.8 and fails on Cygwin 1.7.0.  */
+             /* This code succeeds on glibc 2.8
+                and fails on NetBSD 10.0, Cygwin 1.7.0.  */
              {
                static char program[] = "program";
                static char foo[] = "foo";
@@ -280,7 +282,7 @@ dnl is ambiguous with environment values that contain newlines.
                else if (getopt (3, argv, "-p") != 'p')
                  result |= 16;
              }
-             /* This code fails on glibc 2.11.  */
+             /* This code fails on glibc 2.11, NetBSD 10.0.  */
              {
                static char program[] = "program";
                static char b[] = "-b";

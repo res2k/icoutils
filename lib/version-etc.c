@@ -1,5 +1,5 @@
 /* Print --version and bug-reporting information in a consistent format.
-   Copyright (C) 1999-2025 Free Software Foundation, Inc.
+   Copyright (C) 1999-2026 Free Software Foundation, Inc.
 
    This file is free software: you can redistribute it and/or modify
    it under the terms of the GNU Lesser General Public License as
@@ -23,13 +23,14 @@
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #if USE_UNLOCKED_IO
 # include "unlocked-io.h"
 #endif
 
 #include "gettext.h"
-#define _(msgid) dgettext ("gnulib", msgid)
+#define _(msgid) dgettext (GNULIB_TEXT_DOMAIN, msgid)
 
 /* If you use AM_INIT_AUTOMAKE's no-define option,
    PACKAGE is not defined.  Use PACKAGE_TARNAME instead.  */
@@ -37,7 +38,7 @@
 # define PACKAGE PACKAGE_TARNAME
 #endif
 
-enum { COPYRIGHT_YEAR = 2025 };
+enum { COPYRIGHT_YEAR = 2026 };
 
 /* The three functions below display the --version information the
    standard way.
@@ -232,7 +233,6 @@ version_etc (FILE *stream,
              const char *version, /* const char *author1, ...*/ ...)
 {
   va_list authors;
-
   va_start (authors, version);
   version_etc_va (stream, command_name, package, version, authors);
   va_end (authors);
@@ -246,7 +246,15 @@ emit_bug_reporting_address (void)
      for this package.  Please add _another line_ saying
      "Report translation bugs to <...>\n" with the address for translation
      bugs (typically your translation team's web or email address).  */
-  printf (_("Report bugs to: %s\n"), PACKAGE_BUGREPORT);
+  printf (_("Report bugs to: <%s>.\n"), PACKAGE_BUGREPORT);
+#ifdef PACKAGE_L10N_BUGREPORT
+  /* PACKAGE_L10N_BUGREPORT may be defined to the URL of the package's
+     translation project, e.g. "https://translationproject.org/team/".  */
+  /* Get this reporting instruction included in the (English) man page
+     only.  No need to include it in the normal --help output.  */
+  if (getenv ("IN_HELP2MAN") != NULL)
+    printf ("Report any translation bugs to: <%s>.\n", PACKAGE_L10N_BUGREPORT);
+#endif
 #ifdef PACKAGE_PACKAGER_BUG_REPORTS
   printf (_("Report %s bugs to: %s\n"), PACKAGE_PACKAGER,
           PACKAGE_PACKAGER_BUG_REPORTS);

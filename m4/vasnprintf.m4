@@ -1,6 +1,6 @@
 # vasnprintf.m4
-# serial 56
-dnl Copyright (C) 2002-2004, 2006-2025 Free Software Foundation, Inc.
+# serial 58
+dnl Copyright (C) 2002-2004, 2006-2026 Free Software Foundation, Inc.
 dnl This file is free software; the Free Software Foundation
 dnl gives unlimited permission to copy and/or distribute it,
 dnl with or without modifications, as long as this notice is preserved.
@@ -208,7 +208,6 @@ int main()
          the 'lc' directive.])
       ;;
   esac
-  gl_MUSL_LIBC
   gl_PREREQ_VASNXPRINTF
 ])
 
@@ -217,6 +216,7 @@ AC_DEFUN_ONCE([gl_PREREQ_VASNXPRINTF],
 [
   AC_REQUIRE([AC_FUNC_ALLOCA])
   AC_REQUIRE([gt_TYPE_WINT_T])
+  gl_MUSL_LIBC
   AC_CHECK_FUNCS([wcslen])
   dnl Knowing DBL_EXPBIT0_WORD and DBL_EXPBIT0_BIT enables an optimization
   dnl in the code for NEED_PRINTF_LONG_DOUBLE || NEED_PRINTF_DOUBLE.
@@ -460,6 +460,21 @@ AC_DEFUN([gl_PREREQ_VASNPRINTF_PRECISION],
   esac
 ])
 
+# Extra prerequisites of lib/vasnprintf.c for supporting large widths.
+AC_DEFUN([gl_PREREQ_VASNPRINTF_WIDTH],
+[
+  AC_REQUIRE([gl_PRINTF_WIDTH])
+  case "$gl_cv_func_printf_width" in
+    *yes)
+      ;;
+    *)
+      AC_DEFINE([NEED_PRINTF_UNBOUNDED_WIDTH], [1],
+        [Define if the vasnprintf implementation needs special code for
+         supporting large widths without arbitrary bounds.])
+      ;;
+  esac
+])
+
 # Extra prerequisites of lib/vasnprintf.c for surviving out-of-memory
 # conditions.
 AC_DEFUN([gl_PREREQ_VASNPRINTF_ENOMEM],
@@ -499,6 +514,7 @@ AC_DEFUN([gl_PREREQ_VASNPRINTF_WITH_POSIX_EXTRAS],
   gl_PREREQ_VASNPRINTF_FLAG_ZERO
   gl_PREREQ_VASNPRINTF_FLAG_ALT_PRECISION_ZERO
   gl_PREREQ_VASNPRINTF_PRECISION
+  gl_PREREQ_VASNPRINTF_WIDTH
   gl_PREREQ_VASNPRINTF_ENOMEM
 ])
 
