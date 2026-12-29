@@ -1,9 +1,9 @@
-#!/usr/bin/sh
+#! /bin/sh
 # Output a system dependent set of variables, describing how to set the
 # run time search path of shared libraries in a binary (executable or
 # shared library).
 #
-#   Copyright 1996-2025 Free Software Foundation, Inc.
+#   Copyright 1996-2026 Free Software Foundation, Inc.
 #   Taken from GNU libtool, 2001
 #   Originally by Gordon Matzigkeit <gord@gnu.ai.mit.edu>, 1996
 #
@@ -49,7 +49,7 @@ Send patches and bug reports to <bug-gnulib@gnu.org>."
 func_version ()
 {
   echo "config.rpath (GNU gnulib, module havelib)"
-  echo "Copyright (C) 2025 Free Software Foundation, Inc.
+  echo "Copyright (C) 2026 Free Software Foundation, Inc.
 License: All-Permissive.
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law."
@@ -92,15 +92,27 @@ if test $# -lt 1; then
   func_fatal_error "too few arguments"
 fi
 
-# All known linkers require a '.a' archive for static linking (except MSVC,
-# which needs '.lib').
-libext=a
-shrext=.so
-
 host="$1"
 host_cpu=`echo "$host" | sed 's/^\([^-]*\)-\([^-]*\)-\(.*\)$/\1/'`
 host_vendor=`echo "$host" | sed 's/^\([^-]*\)-\([^-]*\)-\(.*\)$/\2/'`
 host_os=`echo "$host" | sed 's/^\([^-]*\)-\([^-]*\)-\(.*\)$/\3/'`
+
+# Test whether the compiler is MSVC (or an MSVC-compatible clang).
+MSVC=no
+case "$host_os" in
+  mingw* | windows*)
+    { echo '#ifdef _MSC_VER'; echo 'msvc'; echo '#endif'; } > conftest.c
+    if $CC -E conftest.c | grep msvc > /dev/null; then
+      MSVC=yes
+    fi
+    rm -f conftest.c
+    ;;
+esac
+
+# All known linkers require a '.a' archive for static linking (except MSVC,
+# which needs '.lib').
+libext=a
+shrext=.so
 
 # Code taken from libtool.m4's _LT_CC_BASENAME.
 
@@ -124,12 +136,12 @@ else
     aix*)
       wl='-Wl,'
       ;;
-    mingw* | cygwin* | pw32* | os2* | cegcc*)
+    cygwin* | mingw* | windows* | pw32* | os2* | cegcc*)
       ;;
     hpux9* | hpux10* | hpux11*)
       wl='-Wl,'
       ;;
-    irix5* | irix6* | nonstopux*)
+    nonstopux*)
       wl='-Wl,'
       ;;
     linux* | k*bsd*-gnu | kopensolaris*-gnu)
@@ -216,7 +228,7 @@ hardcode_direct=no
 hardcode_minus_L=no
 
 case "$host_os" in
-  cygwin* | mingw* | pw32* | cegcc*)
+  cygwin* | mingw* | windows* | pw32* | cegcc*)
     # FIXME: the MSVC++ port hasn't been tested in a loooong time
     # When not using gcc, we currently assume that we are using
     # Microsoft Visual C++.
@@ -265,7 +277,7 @@ if test "$with_gnu_ld" = yes; then
         ld_shlibs=no
       fi
       ;;
-    cygwin* | mingw* | pw32* | cegcc*)
+    cygwin* | mingw* | windows* | pw32* | cegcc*)
       # hardcode_libdir_flag_spec is actually meaningless, as there is
       # no search path for DLLs.
       hardcode_libdir_flag_spec='-L$libdir'
@@ -415,13 +427,10 @@ else
       ;;
     bsdi[45]*)
       ;;
-    cygwin* | mingw* | pw32* | cegcc*)
-      # When not using gcc, we currently assume that we are using
-      # Microsoft Visual C++.
+    cygwin* | mingw* | windows* | pw32* | cegcc*)
       # hardcode_libdir_flag_spec is actually meaningless, as there is
       # no search path for DLLs.
       hardcode_libdir_flag_spec=' '
-      libext=lib
       ;;
     darwin* | rhapsody*)
       hardcode_direct=no
@@ -477,7 +486,7 @@ else
         esac
       fi
       ;;
-    irix5* | irix6* | nonstopux*)
+    nonstopux*)
       hardcode_libdir_flag_spec='${wl}-rpath ${wl}$libdir'
       hardcode_libdir_separator=:
       ;;
@@ -600,9 +609,15 @@ case "$host_os" in
   bsdi[45]*)
     library_names_spec='$libname$shrext'
     ;;
-  cygwin* | mingw* | pw32* | cegcc*)
+  cygwin* | mingw* | windows* | pw32* | cegcc*)
+    if test $MSVC = yes; then
+      libext=lib
+      libname_spec='$name'
+      library_names_spec='$libname.dll.lib $libname.lib'
+    else
+      library_names_spec='$libname.dll.a $libname.a'
+    fi
     shrext=.dll
-    library_names_spec='$libname.dll.a $libname.lib'
     ;;
   darwin* | rhapsody*)
     shrext=.dylib
@@ -640,21 +655,8 @@ case "$host_os" in
   interix[3-9]*)
     library_names_spec='$libname$shrext'
     ;;
-  irix5* | irix6* | nonstopux*)
+  nonstopux*)
     library_names_spec='$libname$shrext'
-    case "$host_os" in
-      irix5* | nonstopux*)
-        libsuff= shlibsuff=
-        ;;
-      *)
-        case $LD in
-          *-32|*"-32 "|*-melf32bsmip|*"-melf32bsmip ") libsuff= shlibsuff= ;;
-          *-n32|*"-n32 "|*-melf32bmipn32|*"-melf32bmipn32 ") libsuff=32 shlibsuff=N32 ;;
-          *-64|*"-64 "|*-melf64bmip|*"-melf64bmip ") libsuff=64 shlibsuff=64 ;;
-          *) libsuff= shlibsuff= ;;
-        esac
-        ;;
-    esac
     ;;
   linux*oldld* | linux*aout* | linux*coff*)
     ;;
