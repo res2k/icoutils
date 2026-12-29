@@ -42,8 +42,8 @@ extract_resources_callback (WinLibrary *fi, WinResource *wr,
     const char *outname;
     FILE *out;
 
-    memory = extract_resource(fi, wr, &size, &free_it, type_wr->id, (lang_wr == NULL ? NULL : lang_wr->id), arg_raw);
     free_it = false;
+    memory = extract_resource(fi, wr, &size, &free_it, type_wr->id, (lang_wr == NULL ? NULL : lang_wr->id), arg_raw);
     if (memory == NULL) {
         /* extract resource has printed error */
         return;
